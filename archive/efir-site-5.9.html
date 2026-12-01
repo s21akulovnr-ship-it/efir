@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2b"><title>Эфир — редакционная лента</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#172334;--muted:#718096;--paper:#f4f6f8;--white:#fff;--navy:#101b2b;--line:#e8edf1;--orange:#f27a4b;--mint:#dff3ed;--shadow:0 12px 34px rgba(23,35,52,.07)}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}button,input{font:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{background:var(--navy);color:#fff;padding:30px 20px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;padding:0 10px 38px}.brand-mark{width:39px;height:39px;border-radius:13px;background:var(--orange);display:grid;place-items:center;font:800 21px Manrope;color:#fff}.brand-name{font:800 19px Manrope;letter-spacing:.03em}.brand-sub{font-size:10px;color:#93a2b5;letter-spacing:.17em;text-transform:uppercase;margin-top:2px}.nav-label{font-size:10px;letter-spacing:.17em;color:#75869b;padding:0 12px;margin:0 0 12px}.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:#aab6c4;text-align:left;padding:14px 13px;border-radius:12px;display:flex;align-items:center;gap:13px;cursor:pointer;font-weight:600;transition:.2s}.nav button:hover{background:#1a2a40;color:#fff}.nav button.active{background:#26374d;color:#fff}.nav-icon{width:22px;text-align:center;font-size:18px}.nav-count{margin-left:auto;font-size:11px;color:#9eacbc;background:#35475c;padding:3px 8px;border-radius:20px}.sidebar-bottom{margin-top:auto;padding:20px 11px 0;border-top:1px solid #29384b;color:#8493a5;font-size:12px;line-height:1.6}.live-dot{display:inline-block;width:7px;height:7px;background:#68d6a9;border-radius:50%;margin-right:7px;box-shadow:0 0 0 4px #68d6a91c}.main{padding:34px clamp(22px,4vw,62px) 60px;max-width:1500px;width:100%;margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:38px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-weight:700}.today{font-size:13px;color:var(--muted)}.top-actions{display:flex;gap:10px;align-items:center}.search{position:relative}.search input{width:220px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 14px 11px 37px;outline:none;font-size:13px}.search input:focus{border-color:#aab8c8}.search span{position:absolute;left:13px;top:9px;color:#91a0b1}.refresh{width:37px;height:37px;border:1px solid var(--line);border-radius:11px;background:#fff;color:#607084;font-size:21px;cursor:pointer}.refresh:hover{border-color:#aab8c8;color:#d96e48}.refresh:disabled{opacity:.5;cursor:wait}.avatar{width:37px;height:37px;border-radius:50%;background:#f6d8c9;color:#99543b;display:grid;place-items:center;font-weight:700;font-size:12px}.heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}.kicker{font-size:12px;color:var(--orange);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px}.heading-row h1{font:800 clamp(32px,4vw,46px) Manrope;margin:0;letter-spacing:-.045em}.intro{color:var(--muted);font-size:14px;margin:10px 0 0;max-width:580px;line-height:1.6}.date-pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:12px;color:#607084;white-space:nowrap}.feature{background:var(--white);border-radius:19px;padding:23px 25px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:27px;border:1px solid #edf0f3}.feature-left{display:flex;align-items:center;gap:16px}.feature-icon{width:48px;height:48px;border-radius:15px;background:#fff0e9;display:grid;place-items:center;font-size:22px}.feature strong{font:700 15px Manrope;display:block;margin-bottom:4px}.feature p{margin:0;color:var(--muted);font-size:12px}.feature-meta{text-align:right;color:var(--muted);font-size:11px;line-height:1.7}.feature-meta b{color:#28394d;font-size:13px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 15px}.section-head h2{font:800 17px Manrope;margin:0;letter-spacing:-.02em}.section-head span{font-size:12px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.story{background:#fff;border:1px solid #edf0f3;border-radius:16px;padding:20px 21px;transition:.2s;box-shadow:0 4px 16px rgba(23,35,52,.025)}.story:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.story-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.tag{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:6px 9px;border-radius:6px;background:#edf5f2;color:#39816d}.tag.orange{background:#fff0e9;color:#d66a42}.time{font-size:11px;color:#9aa6b3}.story h3{font:700 16px/1.4 Manrope;margin:0 0 9px;letter-spacing:-.02em}.story p{font-size:12px;line-height:1.65;color:#758397;margin:0 0 17px}.story-foot{border-top:1px solid #f0f2f4;padding-top:13px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#94a0ae}.source{display:flex;align-items:center;gap:7px}.source-dot{width:6px;height:6px;border-radius:50%;background:#a9b8c7}.open{border:0;background:transparent;color:#d96e48;font-size:11px;font-weight:700;cursor:pointer;padding:4px}.empty{display:none;padding:45px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #dbe2e8;border-radius:16px}.schedule{margin-top:30px;background:#eaf0f4;border-radius:16px;padding:19px 22px;display:flex;align-items:center;gap:15px}.schedule-icon{font-size:20px}.schedule strong{display:block;font:700 13px Manrope;margin-bottom:4px}.schedule p{margin:0;color:#758397;font-size:11px;line-height:1.5}.schedule small{margin-left:auto;color:#6f8193;font-size:11px;white-space:nowrap}.footer{margin-top:32px;color:#a2acb8;font-size:10px;display:flex;justify-content:space-between;gap:10px}.mobile-brand{display:none}
+@media(max-width:850px){.shell{grid-template-columns:76px 1fr}.sidebar{padding:25px 11px;align-items:center}.brand{padding:0 0 38px}.brand-name,.brand-sub,.nav-label,.nav-text,.nav-count,.sidebar-bottom{display:none}.nav{width:100%}.nav button{justify-content:center;padding:14px 8px}.nav-icon{font-size:20px}.main{padding:25px 22px 45px}.search input{width:180px}}
+@media(max-width:580px){.shell{display:block}.sidebar{position:sticky;z-index:5;top:0;height:auto;padding:10px 14px;display:flex;flex-direction:row;justify-content:space-between}.brand{padding:0;gap:8px}.brand-mark{width:34px;height:34px}.brand-name{display:block;font-size:15px}.brand-sub{display:none}.nav{display:flex;width:auto;gap:5px}.nav button{padding:9px 11px}.nav-text{display:none}.nav-icon{font-size:18px}.main{padding:24px 16px 40px}.topline{margin-bottom:27px}.today{display:none}.search input{width:145px}.heading-row{align-items:flex-start;flex-direction:column}.heading-row h1{font-size:35px}.date-pill{display:none}.feature{padding:17px}.feature-meta{display:none}.cards{grid-template-columns:1fr}.story{padding:18px}.schedule{align-items:flex-start}.schedule small{display:none}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">Э</div><div><div class="brand-name">ЭФИР</div><div class="brand-sub">редакционная лента</div></div></div>
+  <div style="width:100%"><div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div><nav class="nav">
+    <button class="active" data-section="bows"><span class="nav-icon">🎀</span><span class="nav-text">Бантики</span><span class="nav-count">30м</span></button>
+    <button data-section="poster"><span class="nav-icon">✳</span><span class="nav-text">Афиша</span><span class="nav-count">ПТ</span></button>
+  </nav></div>
+  <div class="sidebar-bottom"><span class="live-dot"></span>Редакционная версия<br>Только для команды радио</div>
+</aside>
+<main class="main">
+  <div class="topline"><div><div class="eyebrow">Внутренний новостной дайджест</div><div class="today" id="today">Сегодня · загружаем дату…</div></div><div class="top-actions"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Найти в ленте…" aria-label="Поиск по ленте"></label><button class="refresh" id="refresh" type="button" title="Обновить новости" aria-label="Обновить новости">↻</button><div class="avatar" title="Редакция">РД</div></div></div>
+  <div class="heading-row"><div><div class="kicker" id="kicker">коротко о важном</div><h1 id="title">Бантики</h1><p class="intro" id="intro">Лёгкие, любопытные и достойные эфира истории — всё, что хочется рассказать слушателям.</p></div><div class="date-pill" id="datePill">● Автоматическое обновление</div></div>
+  <section class="feature"><div class="feature-left"><div class="feature-icon" id="featureIcon">🎙️</div><div><strong id="featureTitle">Добро пожаловать в редакционную ленту</strong><p id="featureText">Здесь будут собираться материалы для подготовки эфира.</p></div></div><div class="feature-meta"><b id="featureSchedule">Утро · Вечер</b><br><span id="featureSub">Плановый ритм публикаций</span></div></section>
+  <div class="section-head"><h2 id="listTitle">Свежие материалы</h2><span id="itemCount">Загрузка новостей…</span></div>
+  <div class="cards" id="cards"><div class="empty" style="display:block">Подключаем редакционную ленту…</div></div>
+  <div class="empty" id="empty">Ничего не найдено. Попробуйте изменить запрос.</div>
+  <section class="schedule"><div class="schedule-icon">🗓️</div><div><strong id="scheduleTitle">Ритм обновления</strong><p id="scheduleText">Бантики — два выпуска в день: утренний и вечерний. Материалы готовятся для редакционной команды.</p></div><small id="scheduleSide">2 раза в день</small></section>
+  <div class="footer"><span>ЭФИР · ВНУТРЕННИЙ ИНСТРУМЕНТ РЕДАКЦИИ</span><span>Реальная редакционная лента · EFIR ENGINE 5.9</span></div>
+</main>
+</div>
+<script>
+const API_URL = "https://efir-engine.s21akulovnr-55f.workers.dev/articles?limit=20";
+const sections = {
+  bows: {
+    title:"Бантики", kicker:"коротко о важном",
+    intro:"Лёгкие, любопытные и достойные эфира истории — всё, что хочется рассказать слушателям.",
+    pill:"● Автоматическое обновление", icon:"🎙️",
+    feature:"Редакционная лента ЭФИР", featureText:"Здесь собраны реальные материалы, прошедшие автоматический редакционный отбор.",
+    schedule:"Постоянно", sub:"Сбор и проверка материалов", list:"Свежие материалы",
+    scheduleTitle:"Как обновляется лента", scheduleText:"Новые публикации появляются после сбора источников, проверки редакционным фильтром и одобрения.", side:"Автоматически"
+  },
+  poster: {
+    title:"Афиша", kicker:"куда пойти и что посмотреть",
+    intro:"События, премьеры, концерты и городские поводы — отдельный раздел редакционного портала.",
+    pill:"● Раздел готовится", icon:"✳️",
+    feature:"Афиша пока не подключена", featureText:"Сейчас на сайте публикуются новости раздела «Бантики».",
+    schedule:"Позже", sub:"Отдельный источник данных", list:"Афиша",
+    scheduleTitle:"Раздел в разработке", scheduleText:"Подключение афиши будет выполнено отдельно. Новости из «Бантиков» здесь не дублируются.", side:"Позже"
+  }
+};
+const categoryNames = {
+  science:"Наука", space:"Космос", animals:"Животные", plants:"Растения",
+  engineering:"Инженерия", technology:"Технологии", history:"История", culture:"Культура",
+  food:"Еда", sport:"Спорт", records:"Рекорды", travel:"Путешествия", business:"Бизнес",
+  social:"Общество", people:"Люди", human_abilities:"Возможности человека",
+  humor:"Юмор", mysteries:"Загадки", curiosities:"Любопытное"
+};
+let current = "bows";
+let articles = [];
+let loading = true;
+let loadError = "";
+let newestFirst = true;
+const $ = id => document.getElementById(id);
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cleanText = value => String(value ?? "").replace(/\s+/g," ").trim();
+const badPlaceholder = value => !cleanText(value) || /^(заголовок|без заголовка|title|placeholder|null|undefined)$/i.test(cleanText(value));
+
+function safeArticleUrl(value) {
+  try {
+    const u = new URL(String(value || ""));
+    return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+  } catch { return ""; }
+}
+function canonicalUrl(value) {
+  try {
+    const u = new URL(value);
+    let host = u.hostname.toLowerCase().replace(/^www\./," ").trim();
+    if (["afishadaily.ru","daily.afisha.ru"].includes(host)) host = "daily.afisha.ru";
+    u.hash = "";
+    for (const key of [...u.searchParams.keys()]) {
+      if (/^(utm_.+|fbclid|gclid|mc_cid|mc_eid|ref|source|from|yclid|_ga|_gl|output|amp)$/i.test(key)) u.searchParams.delete(key);
+    }
+    u.searchParams.sort();
+    u.pathname = u.pathname.replace(/\/+$/," ").trim() || "/";
+    return host + u.pathname + u.search;
+  } catch { return String(value || "").trim(); }
+}
+function formatDate(value) {
+  if (!value) return "Дата не указана";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Дата не указана";
+  return new Intl.DateTimeFormat("ru-RU", {
+    timeZone:"Europe/Moscow", day:"numeric", month:"long", year:"numeric",
+    hour:"2-digit", minute:"2-digit"
+  }).format(date);
+}
+function normalizeArticles(payload) {
+  const rows = Array.isArray(payload?.articles) ? payload.articles : Array.isArray(payload) ? payload : [];
+  const seenIds = new Set();
+  const seenUrls = new Set();
+  const normalized = [];
+  for (const raw of rows) {
+    if (!raw || raw.editorial_status && raw.editorial_status !== "approved") continue;
+    if (raw.duplicate_of !== null && raw.duplicate_of !== undefined) continue;
+    const titleCandidate = badPlaceholder(raw.title_ru) ? raw.title : raw.title_ru;
+    const title = cleanText(titleCandidate);
+    if (badPlaceholder(title)) continue;
+    const url = safeArticleUrl(raw.url || raw.link);
+    const urlKey = url ? canonicalUrl(url) : "";
+    const idKey = String(raw.id ?? urlKey ?? title);
+    if (seenIds.has(idKey) || urlKey && seenUrls.has(urlKey)) continue;
+    seenIds.add(idKey);
+    if (urlKey) seenUrls.add(urlKey);
+    const description = badPlaceholder(raw.summary_ru) ? (badPlaceholder(raw.description) ? "Краткое описание пока не подготовлено." : cleanText(raw.description)) : cleanText(raw.summary_ru);
+    const category = cleanText(raw.editorial_topic || raw.category || "curiosities");
+    normalized.push({
+      id:idKey, title, text:description, source:cleanText(raw.source_name || raw.source || "Источник"),
+      date:raw.published_at || raw.collected_at || "", url,
+      tag:categoryNames[category] || category
+    });
+  }
+  normalized.sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
+  return normalized;
+}
+function renderCards() {
+  const cards = $("cards");
+  const empty = $("empty");
+  if (current !== "bows") {
+    cards.innerHTML = `<div class="empty" style="display:block"><strong>Афиша пока не подключена</strong><br>Новости из редакционного раздела «Бантики» находятся отдельно.</div>`;
+    empty.style.display = "none";
+    $("itemCount").textContent = "Позже";
+    return;
+  }
+  if (loading) {
+    cards.innerHTML = `<div class="empty" style="display:block"><strong>Загружаем новости…</strong><br>Получаем одобренные материалы из редакционной базы.</div>`;
+    empty.style.display = "none";
+    $("itemCount").textContent = "Загрузка…";
+    return;
+  }
+  if (loadError) {
+    cards.innerHTML = `<div class="empty" style="display:block"><strong>Не удалось загрузить новости</strong><br>${escapeHtml(loadError)}<br><br><button class="refresh" id="retry" type="button">Повторить загрузку ↻</button></div>`;
+    empty.style.display = "none";
+    $("itemCount").textContent = "Ошибка";
+    return;
+  }
+  const query = $("search").value.trim().toLocaleLowerCase("ru");
+  const list = articles.filter(x => (x.title+" "+x.text+" "+x.tag+" "+x.source).toLocaleLowerCase("ru").includes(query));
+  list.sort((a,b) => {
+    const diff = new Date(b.date || 0) - new Date(a.date || 0);
+    return newestFirst ? diff : -diff;
+  });
+  if (!list.length) {
+    cards.innerHTML = "";
+    empty.style.display = "block";
+    empty.textContent = articles.length ? "По вашему запросу ничего не найдено." : "Пока нет одобренных публикаций. Новые материалы появятся после редакционной проверки.";
+  } else {
+    empty.style.display = "none";
+    cards.innerHTML = list.map((x,i) => `<article class="story">
+      <div class="story-top"><span class="tag ${i%3===1?"orange":""}">${escapeHtml(x.tag)}</span><span class="time">${escapeHtml(formatDate(x.date))}</span></div>
+      <h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.text)}</p>
+      <div class="story-foot"><span class="source"><i class="source-dot"></i>${escapeHtml(x.source)}</span>
+      ${x.url ? `<a class="open" href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer">Читать источник ↗</a>` : `<span class="open">Материал</span>`}</div>
+    </article>`).join("");
+  }
+  $("itemCount").textContent = `${list.length} ${list.length===1?"материал":list.length<5?"материала":"материалов"}`;
+}
+function render(section = current) {
+  current = section;
+  const data = sections[section];
+  for (const [key,id] of Object.entries({title:"title",kicker:"kicker",intro:"intro",pill:"datePill",icon:"featureIcon",feature:"featureTitle",featureText:"featureText",schedule:"featureSchedule",sub:"featureSub",list:"listTitle",scheduleTitle:"scheduleTitle",scheduleText:"scheduleText",side:"scheduleSide"})) {
+    $(id).textContent = data[key];
+  }
+  document.querySelectorAll(".nav button").forEach(button => button.classList.toggle("active",button.dataset.section === section));
+  renderCards();
+}
+async function loadNews() {
+  loading = true;
+  loadError = "";
+  $("refresh").disabled = true;
+  render();
+  try {
+    const response = await fetch(API_URL, { method:"GET", headers:{"Accept":"application/json"}, cache:"no-store" });
+    if (!response.ok) throw new Error(`API ответил кодом ${response.status}`);
+    const payload = await response.json();
+    if (payload?.status && payload.status !== "ok") throw new Error(payload.error || "API вернул ошибку");
+    articles = normalizeArticles(payload);
+  } catch (error) {
+    loadError = "Проверьте, что EFIR ENGINE 5.9 развёрнут и доступен.";
+    console.error("EFIR feed error:", error);
+  } finally {
+    loading = false;
+    $("refresh").disabled = false;
+    render();
+  }
+}
+document.querySelectorAll(".nav button").forEach(button => button.addEventListener("click", () => {
+  $("search").value = "";
+  render(button.dataset.section);
+}));
+$("search").addEventListener("input", renderCards);
+$("refresh").addEventListener("click", loadNews);
+$("cards").addEventListener("click", event => {
+  if (event.target.id === "retry") loadNews();
+});
+const today = new Date();
+$("today").textContent = "Сегодня · " + new Intl.DateTimeFormat("ru-RU", {timeZone:"Europe/Moscow",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(today);
+render("bows");
+loadNews();
+// Открытая страница обновляет ленту раз в пять минут.
+setInterval(() => { if (document.visibilityState === "visible") loadNews(); }, 5 * 60 * 1000);
+</script>
+</body></html>
