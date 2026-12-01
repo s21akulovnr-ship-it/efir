@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f3ed">
+  <title>ЭФИР — Бантики</title>
+  <style>
+    :root{--paper:#f7f3ed;--ink:#25231f;--muted:#777168;--line:#e8e0d5;--accent:#b65e46;--card:#fffdf9}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+    .wrap{width:min(900px,calc(100% - 36px));margin:0 auto}
+    header{padding:30px 0 22px;border-bottom:1px solid var(--line)}
+    .brand{font:700 34px/1 Arial,sans-serif;letter-spacing:.16em}
+    .sub{margin-top:9px;color:var(--muted);font:12px/1.4 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+    .intro{padding:30px 0 18px}
+    .eyebrow{font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+    h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:400;margin:9px 0 10px}
+    .lead{color:var(--muted);max-width:620px;margin:0}
+    .status{font:12px Arial,sans-serif;color:var(--muted);padding:12px 0 18px}
+    .status.error{color:#a33b2d}
+    .articles{display:grid;gap:14px;padding-bottom:50px}
+    article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:23px 25px}
+    article h2{font-size:clamp(21px,3.4vw,28px);line-height:1.2;font-weight:400;margin:0 0 10px}
+    article p{margin:0;color:#514c45}
+    .meta{font:11px Arial,sans-serif;color:var(--muted);margin-bottom:10px;letter-spacing:.04em}
+    article a{color:var(--accent);text-decoration:none}
+    article a:hover{text-decoration:underline}
+    .empty{padding:30px 0;color:var(--muted)}
+    footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.08em}
+    @media(max-width:600px){header{padding-top:23px}article{padding:19px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">ЭФИР</div>
+      <div class="sub">Необычное рядом</div>
+    </header>
+    <section class="intro">
+      <div class="eyebrow">Бантики · истории, которые удивляют</div>
+      <h1>Есть на что посмотреть.</h1>
+      <p class="lead">Необычные открытия, удивительные люди, странные совпадения и хорошие истории — только то, что действительно заслуживает внимания.</p>
+    </section>
+    <div id="status" class="status">Загружаем одобренные материалы…</div>
+    <main id="articles" class="articles" aria-live="polite"></main>
+    <footer>ЭФИР · РЕДАКЦИЯ «БАНТИКИ»</footer>
+  </div>
+<script>
+(() => {
+  const API = "https://efir-engine.s21akulovnr-55f.workers.dev/articles";
+  const statusEl = document.getElementById("status");
+  const listEl = document.getElementById("articles");
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[ch]));
+  }
+  function getArticles(payload) {
+    if (Array.isArray(payload)) return payload;
+    for (const key of ["articles","data","results","items"]) {
+      if (Array.isArray(payload?.[key])) return payload[key];
+    }
+    return [];
+  }
+  function isApproved(item) {
+    const state = String(item?.editorial_status ?? item?.status ?? "").toLowerCase();
+    return state === "approved" || item?.approved === true;
+  }
+  function render(items) {
+    const approved = items.filter(isApproved);
+    if (!approved.length) {
+      listEl.innerHTML = '<div class="empty">Пока нет опубликованных материалов. Загляните немного позже.</div>';
+      statusEl.textContent = "Лента обновлена";
+      return;
+    }
+    listEl.innerHTML = approved.map(item => {
+      const title = item.title_ru || item.title || "Без заголовка";
+      const description = item.description_ru || item.summary_ru || item.description || item.summary || "";
+      const url = item.url || item.link || "";
+      const date = item.published_at || item.pub_date || item.created_at || "";
+      const safeUrl = /^https?:\/\//i.test(url) ? url : "";
+      return `<article>
+        ${date ? `<div class="meta">${esc(String(date).slice(0,10))}</div>` : ""}
+        <h2>${safeUrl ? `<a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>` : esc(title)}</h2>
+        ${description ? `<p>${esc(description)}</p>` : ""}
+      </article>`;
+    }).join("");
+    statusEl.textContent = `Опубликовано материалов: ${approved.length}`;
+  }
+
+  async function load() {
+    try {
+      const response = await fetch(API, { method:"GET", headers:{ "Accept":"application/json" }, cache:"no-store" });
+      if (!response.ok) throw new Error(`Сервер ответил HTTP ${response.status}`);
+      const payload = await response.json();
+      const items = getArticles(payload);
+      if (!items.length && payload?.status !== "ok") {
+        throw new Error("API вернул неожиданный формат данных");
+      }
+      render(items);
+    } catch (error) {
+      statusEl.className = "status error";
+      statusEl.textContent = "Не удалось загрузить ленту: " + (error?.message || "ошибка соединения") +
+        ". Если в консоли браузера указана CORS-ошибка, нужно включить доступ сайта в настройках API Worker.";
+      listEl.innerHTML = "";
+    }
+  }
+  load();
+  setInterval(load, 5 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
