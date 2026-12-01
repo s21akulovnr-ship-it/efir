@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e9">
+<meta name="description" content="ЭФИР — необычные открытия, удивительные люди и истории, которые заслуживают внимания.">
+<title>ЭФИР — необычное рядом</title>
+<style>
+:root{color-scheme:light;--bg:#f5f1e9;--paper:#fffdf8;--ink:#24231f;--muted:#77736b;--line:#e7e0d5;--accent:#b65d43;--soft:#eee6da;--green:#637b62;--shadow:0 12px 35px rgba(52,42,28,.055}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+button,input{font:inherit}
+a{color:inherit}
+.shell{width:min(1080px,calc(100% - 40px));margin:auto}
+.top{padding:30px 0 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:800 30px/1 Arial,sans-serif;letter-spacing:.2em}
+.brand small{display:block;margin-top:9px;color:var(--muted);font:10px/1.2 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.topnote{font:11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:56px 0 32px;max-width:790px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(42px,7vw,76px);line-height:.99;letter-spacing:-.045em;font-weight:400;margin:17px 0 18px}
+.intro{font-size:18px;color:#69645c;max-width:680px;margin:0}
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:12px 17px;outline:none;color:var(--ink)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(182,93,67,.1)}
+.pill{border:1px solid var(--line);background:transparent;border-radius:999px;padding:10px 15px;color:var(--muted);font:12px Arial,sans-serif;cursor:pointer}
+.pill:hover,.pill.active{background:var(--ink);border-color:var(--ink);color:white}
+.refresh{background:var(--accent);color:white;border-color:var(--accent)}
+.refresh:hover{background:#994a35;border-color:#994a35}
+.state{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 13px;color:var(--muted);font:12px Arial,sans-serif}
+.state strong{font-weight:600;color:var(--green)}
+.state.error strong{color:#a43f32}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:56px}
+.story{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:24px 25px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:235px;transition:transform .18s ease,box-shadow .18s ease}
+.story:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(52,42,28,.09)}
+.meta{display:flex;align-items:center;gap:10px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;margin-bottom:13px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block}
+.story h2{font-size:clamp(21px,2.5vw,29px);line-height:1.18;font-weight:400;letter-spacing:-.02em;margin:0 0 12px}
+.story p{color:#625d55;font-size:15px;line-height:1.58;margin:0 0 20px}
+.storyfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.source{font:11px Arial,sans-serif;color:var(--muted)}
+.open{font:11px Arial,sans-serif;color:var(--accent);text-decoration:none;white-space:nowrap}
+.open:hover{text-decoration:underline}
+.empty{grid-column:1/-1;padding:45px 20px;text-align:center;color:var(--muted);background:rgba(255,253,248,.55);border:1px dashed var(--line);border-radius:5px}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:700px){.shell{width:min(100% - 28px,560px)}.top{padding:24px 0 18px}.topnote{display:none}.hero{padding:42px 0 26px}.intro{font-size:16px}.grid{grid-template-columns:1fr;gap:12px}.story{min-height:0;padding:21px}.state{align-items:flex-start}.state span:last-child{text-align:right}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <div class="brand">ЭФИР<small>Необычное рядом</small></div>
+  <div class="topnote">Редакция «Бантики» · любопытство — это важно</div>
+</header>
+<section class="hero">
+  <div class="kicker">Истории, которые удивляют</div>
+  <h1>Мир интереснее,<br>чем кажется.</h1>
+  <p class="intro">Необычные открытия, удивительные люди, странные совпадения и хорошие истории. Только то, что действительно заслуживает внимания.</p>
+</section>
+<div class="tools">
+  <label class="search"><input id="search" type="search" placeholder="Найти историю…" aria-label="Поиск по историям"></label>
+  <button class="pill active" data-filter="all" type="button">Все истории</button>
+  <button class="pill" data-filter="science" type="button">Наука</button>
+  <button class="pill" data-filter="people" type="button">Люди</button>
+  <button class="pill refresh" id="refresh" type="button">↻ Обновить</button>
+</div>
+<div class="state" id="state" role="status" aria-live="polite"><span>Подключаемся к редакции…</span><span>ЭФИР · 3 дня</span></div>
+<main class="grid" id="stories" aria-live="polite">
+  <div class="empty">Загружаем свежие истории…</div>
+</main>
+<footer><span>ЭФИР · РЕДАКЦИЯ «БАНТИКИ»</span><span>Истории со всего мира</span></footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const API = "https://efir-engine.s21akulovnr-55f.workers.dev/articles?limit=20";
+  const stateEl = document.getElementById("state");
+  const storiesEl = document.getElementById("stories");
+  const searchEl = document.getElementById("search");
+  const refreshEl = document.getElementById("refresh");
+  let articles = [];
+  let activeFilter = "all";
+  let busy = false;
+
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+
+  function dateLabel(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return new Intl.DateTimeFormat("ru-RU", {
+      timeZone:"Europe/Moscow", day:"numeric", month:"long", year:"numeric"
+    }).format(date);
+  }
+
+  function categoryLabel(item) {
+    const value = String(item.editorial_topic || item.category || "").toLowerCase();
+    const labels = {
+      science:"Наука",space:"Космос",animals:"Животные",plants:"Растения",
+      engineering:"Инженерия",technology:"Технологии",history:"История",
+      culture:"Культура",food:"Еда",sport:"Спорт",records:"Рекорды",
+      travel:"Места",business:"Необычный бизнес",social:"Общество",
+      people:"Люди",human_abilities:"Возможности человека",humor:"Курьёзы",
+      mysteries:"Загадки",curiosities:"Удивительное"
+    };
+    return labels[value] || "Удивительное";
+  }
+
+  function normalize(payload) {
+    if (Array.isArray(payload)) return payload;
+    if (Array.isArray(payload?.articles)) return payload.articles;
+    if (Array.isArray(payload?.data)) return payload.data;
+    if (Array.isArray(payload?.results)) return payload.results;
+    return [];
+  }
+
+  function render() {
+    const query = searchEl.value.trim().toLocaleLowerCase("ru");
+    const filtered = articles.filter(item => {
+      const topic = String(item.editorial_topic || item.category || "").toLowerCase();
+      const text = [item.title_ru,item.title,item.summary_ru,item.description,item.source_name]
+        .filter(Boolean).join(" ").toLocaleLowerCase("ru");
+      const matchesSearch = !query || text.includes(query);
+      const matchesFilter = activeFilter === "all" ||
+        (activeFilter === "science" ? ["science","space","engineering","technology"].includes(topic) :
+         activeFilter === "people" ? ["people","social","human_abilities"].includes(topic) :
+         topic === activeFilter);
+      return matchesSearch && matchesFilter;
+    });
+
+    if (!filtered.length) {
+      storiesEl.innerHTML = '<div class="empty">' +
+        (articles.length ? "По вашему запросу ничего не найдено." : "Пока нет опубликованных историй. Загляните чуть позже.") +
+        "</div>";
+      return;
+    }
+
+    storiesEl.innerHTML = filtered.map(item => {
+      const title = item.title_ru || item.editorial_title_ru || item.title || "История без заголовка";
+      const summary = item.summary_ru || item.description || item.summary || "";
+      const url = safeLink(item.url || item.link);
+      const date = dateLabel(item.published_at || item.collected_at);
+      const source = item.source_name || item.source || "ЭФИР";
+      return '<article class="story">' +
+        '<div class="meta"><i class="dot"></i><span>' + esc(categoryLabel(item)) + '</span>' +
+        (date ? '<span>·</span><span>' + esc(date) + '</span>' : '') + '</div>' +
+        '<h2>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">' + esc(title) + '</a>' : esc(title)) + '</h2>' +
+        (summary ? '<p>' + esc(summary) + '</p>' : '') +
+        '<div class="storyfoot"><span class="source">' + esc(source) + '</span>' +
+        (url ? '<a class="open" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Читать источник ↗</a>' : '') +
+        '</div></article>';
+    }).join("");
+  }
+
+  function safeLink(value) {
+    try {
+      const url = new URL(String(value || ""));
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch { return ""; }
+  }
+
+  async function load() {
+    if (busy) return;
+    busy = true;
+    refreshEl.disabled = true;
+    refreshEl.textContent = "Загружаем…";
+    stateEl.className = "state";
+    stateEl.innerHTML = "<span>Получаем одобренные редакцией истории…</span><span>ЭФИР · 3 дня</span>";
+    try {
+      const response = await fetch(API, {
+        method:"GET",
+        headers:{ "Accept":"application/json" },
+        cache:"no-store",
+        mode:"cors"
+      });
+      if (!response.ok) throw new Error("API ответил кодом " + response.status);
+      const payload = await response.json();
+      if (payload?.status === "error") throw new Error(payload.error || "Ошибка API");
+      articles = normalize(payload).filter(item =>
+        !item.editorial_status || item.editorial_status === "approved"
+      );
+      render();
+      const total = articles.length;
+      stateEl.innerHTML = '<span><strong>● На связи</strong> · ' + total +
+        (total === 1 ? ' история' : total > 1 && total < 5 ? ' истории' : ' историй') +
+        '</span><span>Обновлено: ' + esc(new Intl.DateTimeFormat("ru-RU", {
+          timeZone:"Europe/Moscow",hour:"2-digit",minute:"2-digit"
+        }).format(new Date())) + '</span>';
+    } catch (error) {
+      stateEl.className = "state error";
+      stateEl.innerHTML = '<span><strong>Не удалось подключиться к ленте.</strong> ' +
+        esc(error?.message || "Проверьте соединение.") + '</span><span>API: EFIR ENGINE</span>';
+      storiesEl.innerHTML = '<div class="empty">Сайт открылся, но новости пока не загрузились. Нажмите «Обновить» чуть позже.</div>';
+      console.error("EFIR API:", error);
+    } finally {
+      busy = false;
+      refreshEl.disabled = false;
+      refreshEl.textContent = "↻ Обновить";
+    }
+  }
+
+  document.querySelectorAll("[data-filter]").forEach(button => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach(el => el.classList.toggle("active", el === button));
+      render();
+    });
+  });
+  searchEl.addEventListener("input", render);
+  refreshEl.addEventListener("click", load);
+  load();
+  setInterval(() => { if (!document.hidden) load(); }, 5 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
